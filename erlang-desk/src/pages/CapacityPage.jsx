@@ -127,7 +127,7 @@ export default function CapacityPage({ active, site, result, updateActive, updat
           {recs.length === 0 ? (
             <p className="status good"><span className="glyph">▲</span> The plan covers every week a new class could reach.</p>
           ) : (
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Suggested classes">
             <table>
               <thead><tr><th>Starts</th><th>Hires</th><th>Productive from</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
@@ -148,7 +148,7 @@ export default function CapacityPage({ active, site, result, updateActive, updat
           {active.hires.length === 0 ? (
             <p className="small muted" style={{ marginBottom: 14 }}>None planned yet. Add one, or accept a suggestion.</p>
           ) : (
-            <div className="table-wrap" style={{ marginBottom: 16 }}>
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Planned classes" style={{ marginBottom: 16 }}>
             <table>
               <thead><tr><th>Starts</th><th>Hires</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
@@ -173,7 +173,7 @@ export default function CapacityPage({ active, site, result, updateActive, updat
 
       {result.scenarios?.length > 0 && (
         <Panel title="Scenarios" aside={<div style={{ width: 150 }}><NumberField label="Demand swing" pct step={1} min={1} max={50} value={plan.scenarioPct ?? 0.1} onChange={(scenarioPct) => setPlan({ scenarioPct })} /></div>}>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Scenarios">
             <table>
               <thead><tr><th>Scenario</th><th>Average position</th><th>Worst week</th><th>Weeks short</th><th>Extra hires to close</th><th className="text">First class starts</th><th className="no-print"><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
