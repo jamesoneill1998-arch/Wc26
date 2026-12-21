@@ -58,8 +58,12 @@ test('excluded days are stored cleanly and change the plan', () => {
   assert.deepEqual(stored.services[0].excludedDays.map((x) => x.date), ['2026-01-01', outage].sort())
   assert.equal(stored.services[0].excludedDays.find((x) => x.date === '2026-01-01').note.length, 80)
   const site = ws.sites.find((x) => x.id === svc.siteId)
-  const before = computeService(svc, site)
-  const after = computeService({ ...svc, excludedDays: [{ date: outage, note: '' }] }, site)
+  // Pin a method that reads the whole history. "Auto" can pick same-day-last-week,
+  // which, depending on today's date, never looks at the outage, so nothing moves.
+  const pinned = { ...svc, plan: { ...svc.plan, method: 'holtWinters' } }
+  const before = computeService(pinned, site)
+  const after = computeService({ ...pinned, excludedDays: [{ date: outage, note: '' }] }, site)
   assert.deepEqual(after.forecast.excludedDays, [outage])
-  assert.notEqual(after.forecast.points[0].volume, before.forecast.points[0].volume)
+  const moved = after.forecast.points.reduce((t, p, i) => t + Math.abs(p.volume - before.forecast.points[i].volume), 0)
+  assert.ok(moved > 1, `leaving out ${outage} should change the forecast`)
 })
